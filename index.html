@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire Top Up</title>
+    <style>
+        body { font-family: sans-serif; background-color: #1a1a1a; color: white; text-align: center; padding: 20px; }
+        h1 { color: #ffcc00; }
+        .input-group { margin: 20px 0; }
+        input[type="text"], input[type="number"] { padding: 10px; font-size: 16px; width: 80%; max-width: 300px; border-radius: 5px; border: none; }
+        .diamond-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px; margin: 20px 0; }
+        .diamond-card { background: #333; padding: 15px; border: 2px solid transparent; cursor: pointer; border-radius: 8px; }
+        .diamond-card:hover, .diamond-card.selected { border-color: #ffcc00; background: #444; }
+        .diamond-icon { font-size: 24px; color: #00ccff; }
+        button { background: #ffcc00; color: black; padding: 12px 25px; font-size: 18px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 20px; }
+        button:hover { background: #e6b800; }
+        #payment-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; }
+        .modal-content { background: #222; padding: 30px; border-radius: 10px; text-align: center; border: 1px solid #ffcc00; }
+        .upi-id { font-size: 22px; color: #00ff00; background: #000; padding: 10px; border-radius: 5px; margin: 15px 0; display: inline-block; font-family: monospace; }
+        .close-btn { background: #555; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>Free Fire Diamond Top Up</h1>
+    
+    <div class="input-group">
+        <input type="text" id="userId" placeholder="Apna Player ID dalein">
+    </div>
+
+    <h3>Diamonds Select Karein:</h3>
+    <div class="diamond-grid" id="diamondOptions">
+        <!-- Options JavaScript se add honge -->
+    </div>
+
+    <h2>Price: ₹<span id="totalPrice">0</span></h2>
+
+    <button onclick="initiatePayment()">Buy Now</button>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal">
+        <div class="modal-content">
+            <h2>Payment Details</h2>
+            <p>Amount to Pay: ₹<span id="modalAmount">0</span></p>
+            <p>Send money to this UPI ID:</p>
+            <div class="upi-id">8864970453@upi</div>
+            <p>Payment karne ke baad "Success" button dabayein.</p>
+            <button onclick="closeModal()">Success</button>
+            <button class="close-btn" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        const diamonds = [
+            { count: 100, price: 110 },
+            { count: 310, price: 330 },
+            { count: 520, price: 550 },
+            { count: 1060, price: 1100 },
+            { count: 2180, price: 2200 }
+        ];
+
+        let selectedPrice = 0;
+
+        const grid = document.getElementById('diamondOptions');
+        
+        diamonds.forEach(d => {
+            const card = document.createElement('div');
+            card.className = 'diamond-card';
+            card.innerHTML = `<div class="diamond-icon">💎</div><br><strong>${d.count}</strong><br>₹${d.price}`;
+            card.onclick = () => selectDiamond(card, d.price);
+            grid.appendChild(card);
+        });
+
+        function selectDiamond(card, price) {
+            document.querySelectorAll('.diamond-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            selectedPrice = price;
+            document.getElementById('totalPrice').innerText = price;
+        }
+
+        function initiatePayment() {
+            if (document.getElementById('userId').value === "") {
+                alert("Kripya Player ID dalein!");
+                return;
+            }
+            if (selectedPrice === 0) {
+                alert("Kripya Diamonds select karein!");
+                return;
+            }
+            document.getElementById('modalAmount').innerText = selectedPrice;
+            document.getElementById('payment-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('payment-modal').style.display = 'none';
+            alert("Order Placed! Diamonds jaldi hi account mein mil jayenge.");
+        }
+    </script>
+
+</body>
+</html>
